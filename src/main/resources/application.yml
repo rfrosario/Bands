@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: bands-api
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      bandsApi:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+
+  retry:
+    instances:
+      bandsApi:
+        maxAttempts: 3
+        waitDuration: 500ms
